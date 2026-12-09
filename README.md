@@ -46,6 +46,7 @@ flowchart LR
 | [`agent-platform-release-gate`](https://github.com/formsby-systems/agent-platform-release-gate) | Test gate that blocks only on new failures, with one real block-to-approval cycle. MIT. | 3 tests plus a demo; real ledger from Dec 5 |
 | [`operalith-retry-example`](https://github.com/formsby-systems/operalith-retry-example) | Retried saves and stale edits in a small workspace app, 7 tests. MIT. | Excerpt run in a test harness, not a deployed system |
 | [`formsby-watch-rules`](https://github.com/formsby-systems/formsby-watch-rules) | Alert rules and spending limits for a watcher, dependency-free, 7 tests. MIT. | Extract; no network code |
+| [`hive-workflow`](https://github.com/formsby-systems/hive-workflow) | Read-only workboard that shows assignments, partial work and open uncertainty. Python standard library, 45 tests. MIT. | Synthetic examples only |
 | [`skillmend`](https://github.com/formsby-systems/skillmend) | Agent skill: turn a project result into a tested, reversible procedure. MIT. | Experimental alpha; trial results and negative findings included |
 
 ## A note on the code
