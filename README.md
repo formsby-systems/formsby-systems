@@ -17,7 +17,7 @@ Most of my code is private, so each project has a public case study and, where i
 
 | Project | What it does | Where it stands | Public |
 |---|---|---|---|
-| **Agent Platform** (private) | Runs AI coding agents like a disciplined team: roles, spend caps, approval gates | As of Dec 9: 16 gated pushes since Dec 5, each needing independent review of the exact commit and a test run with no new failures against a known baseline | [slice](https://github.com/formsby-systems/agent-platform-release-gate) · [case study](https://formsby-systems.github.io/engineering-portfolio/agent-platform.html) |
+| **Agent Platform** (private) | Runs AI coding agents like a disciplined team: roles, spend caps, approval gates | Each push requires an isolated test run with no new failures against a tracked baseline and approval of the exact commit by a separate AI reviewer. As of Dec 9, 16 pushes passed both. The AI reviewer recorded about 87 block verdicts and 17 approvals in that snapshot. | [slice](https://github.com/formsby-systems/agent-platform-release-gate) · [case study](https://formsby-systems.github.io/engineering-portfolio/agent-platform.html) |
 | **Midas** (private) | Tests futures ideas in historical simulation before any money is risked | Simulations only; one research view tracked 1,103 configurations, no robust clusters | [case study](https://formsby-systems.github.io/engineering-portfolio/midas.html) |
 | **Operalith** | A workspace where a customer request, its project, tasks and supplies stay linked | Fictional public demo; solo-pilot intake prepared; no revenue yet | [retry example, 7 tests](https://github.com/formsby-systems/operalith-retry-example) · [case study](https://formsby-systems.github.io/engineering-portfolio/operalith.html) |
 | **Formsby** | Describe a home, car or item once; it keeps checking and alerts on new matches and price drops | Free first check public; paid watch built, checkout off | [watch rules, 7 tests](https://github.com/formsby-systems/formsby-watch-rules) · [case study](https://formsby-systems.github.io/engineering-portfolio/formsby.html) |
@@ -30,11 +30,9 @@ Most of my code is private, so each project has a public case study and, where i
 flowchart LR
   B[Boss agent: sets the goal] --> M[Manager agent: plans the patch]
   M --> W[Worker agents: write small patches]
-  W --> R{Independent AI reviewer reads the exact commit}
-  R -->|block| X[Back to the workers]
-  R -->|approve| T{Full test run: no new failures vs known baseline}
-  T -->|new failure| X
-  T -->|clean| P[Pushed to GitHub]
+  W --> G{"Two required checks<br/>Isolated test run: no new failures against tracked baseline<br/>Separate AI reviewer: approves the exact commit"}
+  G -->|either fails| X[Back to the workers]
+  G -->|both pass| P[Pushed to GitHub]
   S[Spend caps and approval gates I set] -.-> M
   S -.-> W
 ```
